@@ -236,7 +236,7 @@ spec: HTML; urlPrefix: https://html.spec.whatwg.org/
       1.  |element|'s [=node document=]'s [=policy container=]'s [=policy container/required CSP=] is `null`.
 
       2.  The result of [$parse a serialized CSP|parsing$] |value| as "`enforce`" is
-          [=policy/subsumed by=] |element|'s [=node document=]'s [=policy container=]'s
+          [=content security policy object/subsumed by=] |element|'s [=node document=]'s [=policy container=]'s
           [=policy container/required CSP=].
 
   5.  The result of [$parse a serialized CSP|parsing$] |value| as "`enforce`" has a
@@ -1157,8 +1157,8 @@ spec: HTML; urlPrefix: https://html.spec.whatwg.org/
       B = http://*.example.com/foo/bar/
     </pre>
 
-    Since |A| has a [=source expression/wildcard host=], it matches any subdomain which in this case
-    is "inner" so that |A| is similar to |B|.
+    The [=source expression/wildcard host=] in |B| matches |A|'s host, `inner.example.com`.
+    Hence, the two source expressions are similar.
 
     <pre>
       A = http://*.example.com
